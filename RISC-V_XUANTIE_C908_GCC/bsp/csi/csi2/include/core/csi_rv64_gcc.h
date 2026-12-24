@@ -303,7 +303,7 @@ __ALWAYS_STATIC_INLINE unsigned long __get_MSTATUS(void)
  */
 __ALWAYS_STATIC_INLINE void __set_MSTATUS(unsigned long mstatus)
 {
-    __ASM volatile("csrw mstatus, %0" : : "r"(mstatus));
+    __ASM volatile("csrw mstatus, %0" : : "r"(mstatus) : "memory");
 }
 
 /**
@@ -1412,7 +1412,7 @@ __ALWAYS_STATIC_INLINE unsigned long __get_MIDELEG(void)
  */
 __ALWAYS_STATIC_INLINE void __set_SSTATUS(unsigned long x)
 {
-    __ASM volatile("csrw sstatus, %0"::"r"(x));
+    __ASM volatile("csrw sstatus, %0" : : "r"(x) : "memory");
 }
 
 /**
